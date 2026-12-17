@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <strong>A disk space explorer for Windows by <a href="https://github.com/ielxrd">LXRD</a></strong><br>
+  <strong>A disk space explorer for Windows by <a href="https://github.com/ielxrd">ILXRD</a></strong><br>
   Rust · OpenGL · Windows 10/11 x64 · English / Русский
 </p>
 
