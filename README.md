@@ -21,7 +21,7 @@ ORBIT turns drives into black holes, folders into constellations and files into 
 
 1. Download the Windows ZIP and extract the **entire folder**. Keep `WebView2Loader.dll` next to `ORBIT.exe`.
 2. Run `ORBIT.exe`. ORBIT discovers local drives and starts scanning automatically. Select **All drives** to see how the systems fit together.
-3. To switch from Russian, choose **? → Настройки графики и дисков → Язык / Language → English → Применить**. ORBIT remembers the language on this computer.
+3. To switch from Russian, choose**? → Настройки графики и дисков → Язык / Language → English → Применить**. ORBIT remembers the language on this computer.
 
 The portable build is unsigned. It needs the [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/) and a driver with OpenGL 3.3 support for native 3D. Use `ORBIT-WebGL.cmd` to try the alternate renderer or `ORBIT-Safe.cmd` to start without 3D.
 
