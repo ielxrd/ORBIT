@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ielxrd/ORBIT/releases/download/v2.0.6/ORBIT-2.0.6-Windows-x64.zip"><strong>Download for Windows</strong></a> &nbsp; · &nbsp;
+  <a href="https://raw.githubusercontent.com/ielxrd/ORBIT/downloads/v2.0.6/ORBIT-2.0.6-Windows-x64.zip"><strong>Download for Windows</strong></a> &nbsp; · &nbsp;
   <a href="README.ru.md">Руководство на русском</a> &nbsp; · &nbsp;
   <a href="https://github.com/ielxrd/ORBIT/releases/tag/v2.0.6">Release notes &amp; checksums</a>
 </p>

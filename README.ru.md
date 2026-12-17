@@ -1,6 +1,6 @@
 # ORBIT 2.0.6 · LXRD
 
-[English](README.md) · [Скачать для Windows x64](https://github.com/ielxrd/ORBIT/releases/download/v2.0.6/ORBIT-2.0.6-Windows-x64.zip) · [Все выпуски](https://github.com/ielxrd/ORBIT/releases)
+[English](README.md) · [Скачать для Windows x64](https://raw.githubusercontent.com/ielxrd/ORBIT/downloads/v2.0.6/ORBIT-2.0.6-Windows-x64.zip) · [Все выпуски](https://github.com/ielxrd/ORBIT/releases)
 
 ![Карта двух накопителей](docs/drives.jpg)
 
