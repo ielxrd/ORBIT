@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta name="author" content="LXRD"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050608"><title>ORBIT 2.0.6 · Карта диска</title>
+<link rel="icon" href="data:,">
+<style>/*CSS*/</style>
+</head>
+<body>
+<canvas id="space" tabindex="0" aria-label="Галактика папок. Перетащите для вращения, выберите звезду или планету для перелёта."></canvas>
+<div id="marks"></div>
+<div id="app">
+<header>
+<button id="brand" aria-label="В корень"><svg viewBox="0 0 46 42" class="logo"><g transform="rotate(-32 23 21)" stroke="currentColor" fill="none"><circle cx="23" cy="21" r="15.7" stroke-width="2.7"/><path d="M8 16 Q-4 18 2 23 C8 29 38 29 44 23 Q50 18 38 16" stroke-width="2.2"/><circle cx="36" cy="25.9" r="2.8" fill="white" stroke="#060709" stroke-width="1"/></g></svg>ORBIT</button>
+<nav class="glass" id="modes"></nav>
+<div class="right"><button class="glass round" id="searchBtn" aria-label="Поиск (Ctrl + K)" data-i="search"></button><button id="open"><i data-i="folder"></i><span>Открыть</span><i data-i="down"></i></button></div>
+</header>
+<aside id="side"></aside>
+<section id="data" hidden></section>
+<div id="tools" class="glass">
+<button id="less" aria-label="Отдалить" data-i="minus"></button><button id="more" aria-label="Приблизить" data-i="plus"></button><b></b>
+<button id="center" aria-label="Исходный ракурс (R)" data-i="focus"></button>
+<button id="play" aria-label="Пауза (пробел)" data-i="pause"></button>
+<button id="names" aria-label="Подписи (L)" data-i="label"></button><b></b>
+<button id="hud" aria-label="Скрыть интерфейс (H). Вернуть — H, Esc или двойной щелчок" aria-keyshortcuts="H" data-i="eye"></button>
+<button id="full" aria-label="На весь экран (F)" data-i="full"></button>
+</div>
+<button id="status"></button>
+<button id="help" class="glass round" aria-label="Управление" data-i="help"></button>
+</div>
+<button id="exit" class="round glass" data-i="shrink" hidden aria-label="Выйти"></button>
+<div id="hint" hidden></div><div id="toast" class="glass" hidden></div>
+<dialog id="dialog"><div id="content"></div></dialog>
+<input type="file" id="files" webkitdirectory multiple hidden>
+<input type="file" id="load" accept=".csv,.json,.txt" hidden>
+<script>/*JS*/</script></body></html>

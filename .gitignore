@@ -1,0 +1,9 @@
+/out/
+/Orbit.html
+/windows/target/
+__pycache__/
+*.pyc
+*.log
+*.zip
+.DS_Store
+Thumbs.db
