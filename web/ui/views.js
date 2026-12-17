@@ -32,6 +32,10 @@ function dialog(title, html, wide = false) {
 function line(name, value) {
   return '<div class="detail"><span>' + esc(name) + '</span><b>' + esc(value) + '</b></div>';
 }
+function authorCredit() {
+  const author = document.querySelector('meta[name="author"]').content;
+  return '<p class="credit">ORBIT 2.0.6 · '+tr('Автор')+' <b>'+esc(author)+'</b></p>';
+}
 function help() {
   dialog(
     tr("Управление"),
@@ -56,7 +60,7 @@ function help() {
       ("<p>" + tr("Проводник и мозаика поддерживают выделение через Ctrl и Shift, правую кнопку мыши и перенос в папку. В Проводнике двойной щелчок открывает объект. Ctrl+T создаёт вкладку, Ctrl+L открывает путь, F2 меняет имя.") + "</p><p>" + tr("Данные хранятся в этой вкладке. Для повторного открытия сохраните снимок в меню «Открыть». Единицы размеров двоичные, 1 КБ = 1024 Б.") + "</p>")
   );
   $('settings').onclick=preferences;
-  $('content').insertAdjacentHTML('beforeend','<p class="credit">ORBIT 2.0.6 · '+tr('Автор')+' <b>LXRD</b></p>');
+  $('content').insertAdjacentHTML('beforeend',authorCredit());
 }
 function entry(n, i, total = 0, path = false, color = colors[i % colors.length]) {
   const amount = total ? (n.size / total) * 100 : 0;

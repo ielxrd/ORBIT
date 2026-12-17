@@ -57,7 +57,7 @@ function preferences(){
  ("<p>" + tr("Когда окно свёрнуто, отрисовка остановлена. В неактивном окне до 24 кадров/с. Пробел ставит движение на паузу.") + "</p>")+
  (typeof hostRequest==='function'?box('autoUSB',tr("Сканировать съёмные диски"))+box('slow',tr("Щадящее сканирование"))+box('watch',tr("Следить за изменениями"))+box('cache',tr("Кэшировать карты на этом ПК"))+
  ("<p>" + tr("Параметры дисков применяются при следующем сканировании. Кэш содержит имена файлов и даты.") + "</p><button class=\"pill\" id=\"clearMaps\">" + tr("Очистить кэш карт") + "</button>"):'')+
- '<p class="credit">ORBIT 2.0.6 · '+tr('Автор')+' <b>LXRD</b></p>' +
+ authorCredit() +
  ("<button class=\"primary\" id=\"applySettings\">" + tr("Применить") + "</button>"));
  const palette=dlg.querySelector('.palette');
  if(palette){

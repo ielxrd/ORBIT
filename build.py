@@ -67,7 +67,7 @@ def browser_page():
 
 def source_files():
     # Keep compiler output, logs, local configuration and scans out of the ZIP.
-    for name in (".gitignore", "README.md", "README.ru.md", "build.py"):
+    for name in (".gitignore", ".mailmap", "README.md", "README.ru.md", "build.py"):
         yield ROOT / name
     for folder, patterns in {
         "web": ("*.js", "*.css", "*.html", "*.woff2", "LICENSE"),

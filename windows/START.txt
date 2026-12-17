@@ -1,4 +1,4 @@
-ORBIT 2.0.6 · Windows 10/11 x64 · LXRD
+ORBIT 2.0.6 · Windows 10/11 x64 · IELXRD
 
 Extract the entire ZIP and run ORBIT.exe. Keep WebView2Loader.dll next to the executable.
 Open ? → Настройки графики и дисков → Язык / Language. Choose English and click Применить.
@@ -8,7 +8,7 @@ See README.md for the English guide and README.ru.md for Russian.
 
 Выберите язык через «?» → «Настройки графики и дисков» → «Язык / Language» → «Применить».
 При сворачивании приложение останавливает отрисовку, сканирование продолжается.
-Автор программы — LXRD.
+Автор программы — IELXRD.
 
 1. Распакуйте весь архив в отдельную папку, например на рабочем столе.
 2. Запустите ORBIT.exe. Оставьте WebView2Loader.dll рядом с программой.

@@ -12,7 +12,7 @@ web=base.parent/'out/index.html'
 if not web.exists():web=base.parent/'Orbit.html'
 for app in (native,web.read_bytes()):
  assert 'Демо-диск' not in app.decode() and b'function example()' not in app
- assert b'LXRD' in app
+ assert b'<meta name="author" content="IELXRD">' in app
 with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
  browser=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox','--enable-unsafe-swiftshader'])
  for desktop in (True,False):
@@ -71,12 +71,12 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     else:
         assert E("dlg.open && document.querySelectorAll('.choice').length===3")
         C('#sourceSettings')
-    assert E("dlg.textContent.includes('LXRD')")
+    assert p.locator('#content .credit').inner_text() == 'ORBIT 2.0.6 · Автор IELXRD'
     p.select_option('#pref-language','en')
     C('#applySettings')
     assert E("document.documentElement.lang==='en' && $('modes').textContent==='GalaxyTreemapExplorerAnalysis' && bytes(1536)==='1.5 KB' && plural(21,['file','files','files'])==='files'")
     if not desktop:
-        data=Path(tmp)/'Local';data.mkdir();(data/'Папка.log').write_text('LXRD')
+        data=Path(tmp)/'Local';data.mkdir();(data/'Папка.log').write_text('IELXRD')
         p.set_input_files('#files',str(data))
         p.wait_for_function('root.files===1 && !dlg.open')
     assert E("Array.from(descend(root)).some(n=>n.name==='Папка.log') && !root.waiting")
@@ -84,11 +84,15 @@ with sync_playwright() as pw, tempfile.TemporaryDirectory() as tmp:
     for i in [2,3,4,1]:
         C(f'nav button:nth-child({i})')
         english()
-    C('#help');english();C('#settings');english()
-    assert E("dlg.textContent.includes('Great Attractor') && dlg.textContent.includes('Author LXRD')")
+    C('#help');english()
+    assert p.locator('#content .credit').inner_text() == 'ORBIT 2.0.6 · Author IELXRD'
+    C('#settings');english()
+    assert E("dlg.textContent.includes('Great Attractor') && dlg.textContent.includes('Author IELXRD')")
     p.select_option('#pref-language','ru');C('#applySettings')
     assert E('language==="ru" && root.files===1 && $("modes").innerText.includes("Галактика")')
-    C('#help');C('#settings');p.select_option('#pref-language','en');C('#applySettings')
+    C('#help')
+    assert p.locator('#content .credit').inner_text() == 'ORBIT 2.0.6 · Автор IELXRD'
+    C('#settings');p.select_option('#pref-language','en');C('#applySettings')
     p.reload();p.wait_for_timeout(450)
     assert E('language==="en" && document.title.includes("Disk map")')
     if desktop:C('#open')
