@@ -1,13 +1,17 @@
 """Desktop smoke and integration tests. Requires Python Playwright and Chromium."""
 
-import os
 import json
+import os
+import sys
 import tempfile
 from pathlib import Path
+
 from playwright.sync_api import sync_playwright
+
+base = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(base / 'tools'))
 from scan import scan
 
-base = Path(__file__).parent
 html = base / "out" / "index.html"
 if not html.exists():
     html = base / "Orbit.html"
@@ -34,7 +38,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     p.on("request", lambda r: external.append(r.url))
     p.context.set_offline(True)
     p.set_content(html.read_text(encoding="utf-8"))
-    p.evaluate((base/'windows/fixtures.js').read_text().replace("Диск C:", "Disk C:"))
+    p.evaluate((base/'tests/fixtures/disks.js').read_text().replace("Диск C:", "Disk C:"))
     C = p.click
     E = p.evaluate
     K = p.keyboard.press
@@ -218,7 +222,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     fallback = b.new_page()
     fallback.evaluate("HTMLCanvasElement.prototype.getContext = () => null")
     fallback.set_content(html.read_text(encoding="utf-8"))
-    fallback.evaluate((base/'windows/fixtures.js').read_text())
+    fallback.evaluate((base/'tests/fixtures/disks.js').read_text())
     fallback.wait_for_function("mode===2")
     fallback.keyboard.press("2")
     fallback.keyboard.press("1")

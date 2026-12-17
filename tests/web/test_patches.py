@@ -2,7 +2,7 @@
 from pathlib import Path
 import os
 from playwright.sync_api import sync_playwright
-base=Path(__file__).parent
+base = Path(__file__).resolve().parents[2]
 with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get("CHROMIUM","/usr/bin/chromium"),args=['--no-sandbox','--enable-unsafe-swiftshader'])
  p=b.new_page(viewport={"width":1280,"height":740},timezone_id='America/New_York')
@@ -11,7 +11,7 @@ with sync_playwright() as pw:
  errors=[]
  p.on('pageerror',lambda e:(errors.append(str(e)),print(e,e.stack[:400])))
  p.set_content((base/'out/index.html').read_text())
- p.evaluate((base/'windows/fixtures.js').read_text())
+ p.evaluate((base/'tests/fixtures/disks.js').read_text())
  p.wait_for_function('ready && black')
  p.click('#play')
  E('clock=0;setPose(standard(root));frame.key=null')

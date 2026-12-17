@@ -25,11 +25,11 @@ if loader is None:
 with ZipFile(destination, "w", ZIP_DEFLATED, compresslevel=9) as archive:
     for binary in [release / "ORBIT.exe", loader]:
         archive.write(binary, "Orbit/" + binary.name)
-    for name in ("README.md", "README.ru.md"):
+    for name in ("README.md", "README.ru.md", "tests/README.md"):
         archive.write(base.parent / name, "Orbit/" + name)
     for image in sorted((base.parent / "docs").glob("*.jpg")):
         archive.write(image, "Orbit/docs/" + image.name)
-    archive.write(base.parent / "assets/LICENSE", "Orbit/assets/LICENSE")
+    archive.write(base.parent / "web/fonts/LICENSE", "Orbit/web/fonts/LICENSE")
     archive.write(out / "index.html", "Orbit/Orbit.html")
     archive.writestr(
         "Orbit/ORBIT-Safe.cmd", '@echo off\r\nstart "" "%~dp0ORBIT.exe" --safe\r\n'

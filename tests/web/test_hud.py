@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-base=Path(__file__).parent.parent
+base = Path(__file__).resolve().parents[2]
 url='https://orbit.invalid/index.html'
 html=base/'out/index.html'
 if not html.exists(): html=base/'Orbit.html'
@@ -19,7 +19,7 @@ with sync_playwright() as pw:
     K=p.keyboard.press
     wait=p.wait_for_function
     wait('ready && black')
-    E((base/"windows/fixtures.js").read_text())
+    E((base/"tests/fixtures/disks.js").read_text())
     assert E("""()=>{
       const left={px:100,py:200,r:25,depth:3}, right={...left,px:200};
       const star=(x,z,L)=>{const p={px:x,py:200,depth:z};bendStar(p,L);return p.px};
@@ -36,7 +36,7 @@ with sync_playwright() as pw:
     C('#applySettings')
     p.reload()
     wait('ready && black')
-    E((base/"windows/fixtures.js").read_text())
+    E((base/"tests/fixtures/disks.js").read_text())
     assert E("!settings.attractor && settings.brightSky && render.gl.getError()===0")
     C('#help')
     C('#settings')

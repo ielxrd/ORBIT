@@ -18,7 +18,7 @@ with tempfile.TemporaryDirectory() as tmp:
     # Pass through the midpoint, including exactly superposed axes.
     for i in range(5):packet('fly'+str(i),right=346-i*3)
     packet('return',reverse=True)
-    subprocess.run([Path(__file__).parent/'target/release/examples/render',*commands],check=True)
+    subprocess.run([Path(__file__).resolve().parents[2]/'windows/target/release/examples/render',*commands],check=True)
     def read(name):return (path/(name+'.rgba')).read_bytes()
     pair=read('pair')
     assert pair==read('return')

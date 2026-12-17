@@ -12,7 +12,7 @@ with tempfile.TemporaryDirectory() as work:
             data.extend([590,284,668*.022,depth,r,0,0,-depth/r,1,1,.8,.2,.3,1,0,0,1,0])
         inputs.append(base/name)
         inputs[-1].write_bytes(struct.pack('<%df'%len(data),*data))
-    subprocess.run([Path(__file__).parent/'target/release/examples/render',*inputs],check=True)
+    subprocess.run([Path(__file__).resolve().parents[2]/'windows/target/release/examples/render',*inputs],check=True)
     def read(name,x=580,y=266,w=20,h=20):
         data=(base/(name+'.rgba')).read_bytes()
         return b''.join(data[(j*960+x)*4:(j*960+x+w)*4] for j in range(y,y+h))

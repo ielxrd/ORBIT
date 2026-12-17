@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory() as tmp:
     packet('brightOff',flags=6)
     packet('offAgain',flags=2)
     packet('back')
-    subprocess.run([Path(__file__).parent/'target/release/examples/render',*commands],check=True)
+    subprocess.run([Path(__file__).resolve().parents[2]/'windows/target/release/examples/render',*commands],check=True)
     def rect(name,x,y,w,h):
         data=(path/(name+'.rgba')).read_bytes()
         return b''.join(data[(j*960+x)*4:(j*960+x+w)*4] for j in range(y,y+h))

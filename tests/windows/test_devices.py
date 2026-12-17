@@ -2,7 +2,7 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 import os
-base=Path(__file__).parent
+base = Path(__file__).resolve().parents[2] / "windows"
 exe=(base/'target/x86_64-pc-windows-gnu/release/ORBIT.exe').read_bytes()
 app=next(v for p in (base/'target/x86_64-pc-windows-gnu/release/build').glob('orbit-desktop-*/out/app.html') if (v:=p.read_bytes()) in exe)
 with sync_playwright() as pw:

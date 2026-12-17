@@ -5,7 +5,7 @@ Run on Linux after both the GNU Windows release and release example render.
 from pathlib import Path
 import base64, os, subprocess, tempfile
 from playwright.sync_api import sync_playwright
-base=Path(__file__).parent
+base = Path(__file__).resolve().parents[2] / "windows"
 release=base/'target/x86_64-pc-windows-gnu/release'
 exe=(release/'ORBIT.exe').read_bytes()
 app=next(v for p in (release/'build').glob('orbit-desktop-*/out/app.html') if (v:=p.read_bytes()) in exe)
@@ -31,7 +31,7 @@ with tempfile.TemporaryDirectory() as work, sync_playwright() as pw:
  E=p.evaluate
  p.wait_for_timeout(200)
  assert E("messages.some(q=>q.action==='gpuStart')&&glUsed===0&&render.native")
- E((base/'fixtures.js').read_text())
+ E((base.parent/'tests/fixtures/disks.js').read_text())
  E("""()=>{
  playing=false;clock=0;advanceDrift(-driftTime);syncPlay();
  window.sendGPU=(data)=>events.message({data});

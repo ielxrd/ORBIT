@@ -2,7 +2,7 @@
 import os, re, tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-base=Path(__file__).parent
+base = Path(__file__).resolve().parents[2] / "windows"
 release=base/'target/x86_64-pc-windows-gnu/release'
 exe=(release/'ORBIT.exe').read_bytes()
 native=next(v for p in (release/'build').glob('orbit-desktop-*/out/app.html') if (v:=p.read_bytes()) in exe)

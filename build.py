@@ -1,64 +1,101 @@
+"""Bundle the offline web app and a rebuildable source archive."""
+
+import base64
 from pathlib import Path
-import base64, zipfile
+import re
+import zipfile
 
-base = Path(__file__).parent
+ROOT = Path(__file__).resolve().parent
+WEB = ROOT / "web"
+OUT = ROOT / "out"
+
+# The modules share a browser script scope. Keep dependencies before users
+# and boot the UI only after the data, scene and event handlers are loaded.
+SCRIPTS = (
+    "ui/locale.js",
+    "data/model.js",
+    "ui/settings.js",
+    "scene/galaxy.js",
+    "scene/optics.js",
+    "scene/render.js",
+    "ui/ui.js",
+    "ui/views.js",
+    "data/import.js",
+    "ui/workspace.js",
+    "data/actions.js",
+    "data/audit.js",
+    "scene/atlas.js",
+    "main.js",
+)
 
 
-def read(n):
-    return (base / n).read_text(encoding="utf-8")
+def read(path):
+    return path.read_text(encoding="utf-8")
 
 
-fonts = ""
-for code in ["cyrillic", "latin"]:
-    data = base64.b64encode(
-        (base / "assets" / f"inter-{code}-wght-normal.woff2").read_bytes()
-    ).decode()
-    fonts += (
-        "@font-face{font-family:Inter;src:url(data:font/woff2;base64,"
-        + data
-        + ') format("woff2");font-weight:100 900;'
-        + (
-            "unicode-range:U+0400-052F;"
-            if code == "cyrillic"
-            else "unicode-range:U+0000-03FF,U+1E00-FFFF;"
+def fonts():
+    for code, ranges in (("cyrillic", "U+0400-052F"), ("latin", "U+0000-03FF,U+1E00-FFFF")):
+        path = WEB / "fonts" / f"inter-{code}-wght-normal.woff2"
+        data = base64.b64encode(path.read_bytes()).decode("ascii")
+        yield (
+            "@font-face{font-family:Inter;src:url(data:font/woff2;base64,"
+            + data
+            + ') format("woff2");font-weight:100 900;unicode-range:'
+            + ranges
+            + ";}"
         )
-        + "}"
-    )
-css = read("style.css").replace("/*FONT*/", fonts) + read("workspace.css")
-js = "\n".join(
-    read(x + ".js") for x in "locale model settings galaxy optics render ui views import workspace actions audit atlas main".split()
-)
-js = js.replace("/*shader*/", read("lens.frag")).replace(
-    "/*surface*/", read("body.frag")
-)
-js=js.replace("/*attractor_vs*/",read("attractor.vert")).replace("/*attractor_fs*/",read("attractor.frag"))
-page = (
-    read("page.html")
-    .replace("/*CSS*/", css)
-    .replace("/*JS*/", js)
-    .replace("</head>", "<!--" + read("assets/LICENSE") + "--></head>")
-)
-out = base / "out"
-out.mkdir(exist_ok=True)
-(out / "index.html").write_text(page, encoding="utf-8")
-with zipfile.ZipFile(out / "Orbit.zip", "w", zipfile.ZIP_DEFLATED) as z:
-    z.write(out / "index.html", "Orbit/Orbit.html")
-    for f in [*base.glob("*"), *(base / "assets").glob("*"), *(base / "docs").glob("*.jpg")]:
-        if f.is_file() and f.name != "Orbit.html" and (f.parent != base or f.name == ".gitignore" or f.suffix in [".md", ".js", ".css", ".py", ".frag", ".vert", ".html"]):
-            z.write(f, "Orbit/" + str(f.relative_to(base)))
 
-    windows = base / "windows"
-    for folder in (windows, windows / "src", windows / "examples"):
-        for f in sorted(folder.glob("*")):
-            if f.is_file() and f.suffix in [
-                ".toml",
-                ".lock",
-                ".rs",
-                ".js",
-                ".ico",
-                ".svg",
-                ".txt",
-                ".py",
-                ".md",
-            ]:
-                z.write(f, "Orbit/" + f.relative_to(base).as_posix())
+
+def browser_page():
+    css = read(WEB / "styles/style.css").replace("/*FONT*/", "".join(fonts()))
+    css += read(WEB / "styles/workspace.css")
+    js = "\n".join(read(WEB / script) for script in SCRIPTS)
+    js = re.sub(
+        r"/\*glsl:([a-z_]+\.(?:vert|frag))\*/",
+        lambda match: read(ROOT / "shaders" / match[1]),
+        js,
+    )
+    if "/*glsl:" in js:
+        raise ValueError("Unresolved GLSL reference")
+    return (
+        read(WEB / "page.html")
+        .replace("/*CSS*/", css)
+        .replace("/*JS*/", js)
+        .replace("</head>", "<!--" + read(WEB / "fonts/LICENSE") + "--></head>")
+    )
+
+
+def source_files():
+    # Keep compiler output, logs, local configuration and scans out of the ZIP.
+    for name in (".gitignore", "README.md", "README.ru.md", "build.py"):
+        yield ROOT / name
+    for folder, patterns in {
+        "web": ("*.js", "*.css", "*.html", "*.woff2", "LICENSE"),
+        "shaders": ("*.vert", "*.frag"),
+        "tools": ("*.py",),
+        "tests": ("*.py", "*.js", "*.md"),
+        "docs": ("*.jpg", "*.md"),
+    }.items():
+        for pattern in patterns:
+            yield from sorted((ROOT / folder).rglob(pattern))
+    yield from sorted((ROOT / "windows/src").rglob("*.rs"))
+    for folder in ("", "bridge", "assets", "examples"):
+        for path in sorted((ROOT / "windows" / folder).iterdir()):
+            if path.is_file() and path.suffix in {
+                ".toml", ".lock", ".rs", ".js", ".ico", ".svg", ".txt", ".py", ".md"
+            }:
+                yield path
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    index = OUT / "index.html"
+    index.write_bytes(browser_page().encode("utf-8"))
+    with zipfile.ZipFile(OUT / "Orbit.zip", "w", zipfile.ZIP_DEFLATED) as archive:
+        archive.write(index, "Orbit/Orbit.html")
+        for path in source_files():
+            archive.write(path, "Orbit/" + path.relative_to(ROOT).as_posix())
+
+
+if __name__ == "__main__":
+    main()

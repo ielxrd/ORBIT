@@ -59,6 +59,19 @@ ORBIT reads metadata locally and skips inaccessible entries and reparse points. 
 
 The optional local cache in `%LOCALAPPDATA%\ORBIT\Maps-v2` and exported snapshots contain file names and paths. Keep them private. Choosing a GitHub repository requests its public file tree directly from GitHub.
 
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| `web/` | Shared HTML shell and startup code. Interface and translations in `ui/`, file operations in `data/`, camera and WebGL in `scene/`, styling in `styles/` and `fonts/`. |
+| `shaders/` | GLSL vertex and fragment shaders shared by Rust and WebGL. |
+| `windows/src/` | Rust renderer in `engine/`, indexing and file monitoring in `scanner/`, Win32 and WebView2 host in `win/`. |
+| `windows/bridge/` | Messages and shared graphics buffers between the interface and the native host. |
+| `windows/assets/`, `windows/examples/` | Application icons and standalone Rust programs for testing. |
+| `tests/` | Browser, Windows and graphics checks in `web/`, `windows/` and `graphics/`. Synthetic inputs stay in `fixtures/`. |
+| `tools/` | Standalone snapshot scanner. Run `python tools/scan.py --lang en` to choose a folder. |
+| `docs/` | Screenshots for the English and Russian guides. |
+
 ## Build from source
 
 Use Python 3, Rust 1.90 or later, the Windows SDK and Visual Studio C++ Build Tools for x64. From the repository root in PowerShell, run
@@ -71,8 +84,21 @@ cargo build --locked --release
 .\target\release\ORBIT.exe
 ```
 
-The first step bundles the offline browser edition into `out/index.html`. Run it again after changing the interface or shaders. The MSVC build links the WebView2 loader statically. The distributed GNU build includes the loader DLL.
+The first step creates the offline browser edition at `out/index.html` and a rebuildable source archive at `out/Orbit.zip`. Run it again after changing the interface or shaders. The MSVC build links the WebView2 loader statically. The distributed GNU build includes the loader DLL.
 
 The Rust host handles Win32 events, disk scanning, file operations and the OpenGL render thread. WebView2 handles the interface, camera and hit testing. The same shaders also run in WebGL 2. A single black hole uses a Schwarzschild lookup table. Multiple systems use a bounded thin-lens approximation for the distant sky. The scene illustrates storage structure and does not model a physical merger.
 
-See [testing and architecture](README.ru.md#сборка-и-проверка) and [third-party notices](windows/THIRD_PARTY.txt). Inter font licensing is in [assets/LICENSE](assets/LICENSE).
+See [testing and architecture](README.ru.md#сборка-и-проверка) and [third-party notices](windows/THIRD_PARTY.txt). Inter font licensing is in [web/fonts/LICENSE](web/fonts/LICENSE).
+
+### Tests
+
+Run the following commands at the repository root. The browser scripts require Playwright for Python and Chromium. Set `CHROMIUM` to your browser executable if necessary.
+
+```sh
+python build.py
+python tests/web/test_orbit.py
+python tests/web/test_hud.py
+cargo test --locked --manifest-path windows/Cargo.toml
+```
+
+See [the test guide](tests/README.md) for the full suite and the build required for each group.

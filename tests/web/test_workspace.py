@@ -4,7 +4,7 @@ import json, tempfile, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-base = Path(__file__).parent
+base = Path(__file__).resolve().parents[2]
 html = (
     base / "out/index.html"
     if (base / "out/index.html").exists()
@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     errors = []
     p.on("pageerror", lambda e: (errors.append(str(e)), print("ERR", e, e.stack[:550])))
     p.set_content(html)
-    p.evaluate((base/'windows/fixtures.js').read_text())
+    p.evaluate((base/'tests/fixtures/disks.js').read_text())
     C = p.click
     D = p.dblclick
     E = p.evaluate

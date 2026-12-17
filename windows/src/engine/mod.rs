@@ -1,6 +1,6 @@
 // ORBIT 2.0.6. The render thread owns its GL context for its whole lifetime.
 // Scene format: 26 floats, then instances (7), spheres (18), lines & stars (9).
-use crate::sky;
+mod sky;
 use glow::{self as gl, Context, HasContext};
 use std::collections::HashMap;
 type V = [f32; 3];
@@ -19,9 +19,9 @@ fn cross([x, y, z]: V, [a, b, c]: V) -> V {
 fn vec3(v: &[f32]) -> V {
     [v[0], v[1], v[2]]
 }
-const QUAD: &str = include_str!(concat!(env!("OUT_DIR"), "/quad"));
-const POINT: &str = include_str!(concat!(env!("OUT_DIR"), "/dataVertex"));
-const LENS: &str = include_str!("../../lens.frag");
+const QUAD: &str = include_str!("../../../shaders/fullscreen.vert");
+const POINT: &str = include_str!("../../../shaders/points.vert");
+const LENS: &str = include_str!("../../../shaders/lens.frag");
 const BC: f32 = 5.1961524;
 pub const CAP: usize = 3276800;
 pub const INPUT: usize = 1500000;
@@ -262,18 +262,14 @@ impl Engine {
             &LENS.replacen("#version 300 es", "#version 300 es\n#define CLOUD_PASS", 1),
         )?;
         let lens = Program::new(&g, QUAD, LENS)?;
-        let film = Program::new(&g, QUAD, include_str!(concat!(env!("OUT_DIR"), "/combine")))?;
-        let body = Program::new(&g, QUAD, include_str!("../../body.frag"))?;
-        let points = Program::new(
-            &g,
-            POINT,
-            include_str!(concat!(env!("OUT_DIR"), "/sparkle")),
-        )?;
-        let lines = Program::new(&g, POINT, include_str!(concat!(env!("OUT_DIR"), "/edges")))?;
+        let film = Program::new(&g, QUAD, include_str!("../../../shaders/composite.frag"))?;
+        let body = Program::new(&g, QUAD, include_str!("../../../shaders/body.frag"))?;
+        let points = Program::new(&g, POINT, include_str!("../../../shaders/stars.frag"))?;
+        let lines = Program::new(&g, POINT, include_str!("../../../shaders/lines.frag"))?;
         let flow = Program::new(
             &g,
-            include_str!("../../attractor.vert"),
-            include_str!("../../attractor.frag"),
+            include_str!("../../../shaders/attractor.vert"),
+            include_str!("../../../shaders/attractor.frag"),
         )?;
         let (orbit, bend) = sky::rays();
         texture(&g, 0, (512, 512), Some(&sky::turbulence()))?;

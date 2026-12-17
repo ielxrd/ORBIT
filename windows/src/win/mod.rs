@@ -28,9 +28,7 @@ use windows::{
         },
     },
 };
-#[path = "actions.rs"]
 mod actions;
-#[path = "gpu.rs"]
 mod gpu;
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
 const APP: &str = include_str!(concat!(env!("OUT_DIR"), "/app.html"));

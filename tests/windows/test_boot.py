@@ -4,7 +4,7 @@ import os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-base = Path(__file__).resolve().parent
+base = Path(__file__).resolve().parents[2] / "windows"
 release = base / "target/x86_64-pc-windows-gnu/release"
 binary = (release / "ORBIT.exe").read_bytes()
 app = next(
@@ -14,7 +14,7 @@ app = next(
 ).decode()
 url = "https://orbit.invalid/index.html"
 assert url.encode() in binary
-assert "NavigateToString(" not in (base / "src/win.rs").read_text(encoding="utf-8")
+assert "NavigateToString(" not in (base / "src/win/mod.rs").read_text(encoding="utf-8")
 with sync_playwright() as pw:
     for variant in ["normal", "safe", "missing-gl", "boot-error"]:
         safe = variant == "safe"

@@ -9,7 +9,7 @@ import tempfile
 import subprocess
 from playwright.sync_api import sync_playwright
 
-base = Path(__file__).parent
+base = Path(__file__).resolve().parents[2] / "windows"
 exe = base / "target/debug/examples" / ("stream.exe" if os.name == "nt" else "stream")
 html = max(
     (base / "target/debug/build").glob("orbit-desktop-*/out/app.html"),
